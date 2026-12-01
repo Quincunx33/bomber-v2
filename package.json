@@ -1,11 +1,11 @@
 {
   "name": "limbo-bomber-v2",
   "version": "3.00",
-  "description": "Python CLI project with asynchronous API client and Bot Guard components.",
+  "description": "Python CLI project with asynchronous API client and API management components.",
   "main": "main.py",
   "scripts": {
     "start": "python3 main.py",
-    "build": "python3 -m py_compile main.py bomber/smart_api.py bomber/api_client.py bot_guard/__init__.py",
+    "build": "python3 -m py_compile main.py bomber/smart_api.py bomber/api_client.py",
     "test": "PYTHONPATH=. python3 -m unittest discover -s tests"
   }
 }
