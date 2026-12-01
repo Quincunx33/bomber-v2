@@ -1,0 +1,4 @@
+requests
+aiohttp-retry
+faker
+aiohttp>=3.9.0
