@@ -1,25 +1,25 @@
 # LIMBO BOMBER V2
 
 <p align="center">
-  <strong>Async API Client · Smart API Controller · Bot Guard</strong>
+  <strong>Async API Client · Smart API Controller · CLI</strong>
 </p>
 
 <p align="center">
-  A Python command-line project with asynchronous request handling and configurable API management components.
+  A Python command-line project with asynchronous API request handling and configurable API management.
 </p>
 
 ---
 
 ## Overview
 
-Limbo Bomber V2 is a Python CLI project. It contains an asynchronous API client, API configuration and health-management utilities, local storage helpers, and a Bot Guard component for request-risk checks.
+Limbo Bomber V2 is a Python CLI project. It contains an asynchronous API client, API configuration and health-management utilities, local storage helpers, and an interactive terminal interface.
 
-## Components
+## Core Components
 
 - **Async API Client:** asyncio-based request execution, optional aiohttp support, standard-library fallback, and concurrency controls.
 - **Smart API Controller:** API selection, configuration, cooldown tracking, and failure handling.
-- **Bot Guard:** suspicious User-Agent checks, risk scoring, allow/block/challenge verdicts, and in-memory rate limiting.
 - **CLI:** interactive terminal interface and local configuration utilities.
+- **Utilities:** formatting, local storage, and error handling.
 
 ## Technology
 
@@ -45,9 +45,6 @@ bomber-v2/
 │   ├── smart_api.py
 │   ├── storage.py
 │   └── utils.py
-├── bot_guard/
-│   ├── __init__.py
-│   └── models.py
 ├── tests/
 │   ├── test_api_client.py
 │   └── test_utils.py
