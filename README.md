@@ -1,37 +1,42 @@
-# LIMBO BOMBER V2
+# Bomber V2
 
 <p align="center">
-  <strong>Async API Client · Smart API Controller · CLI</strong>
+  <strong>Python CLI · Async Request Engine · API Configuration</strong>
 </p>
 
 <p align="center">
-  A Python command-line project with asynchronous API request handling and configurable API management.
+  A command-line Python project for studying asynchronous HTTP workflows, API configuration, and request-handling behavior in controlled test environments.
 </p>
 
 ---
 
 ## Overview
 
-Limbo Bomber V2 is a Python CLI project. It contains an asynchronous API client, API configuration and health-management utilities, local storage helpers, and an interactive terminal interface.
+Bomber V2 is a Python-based command-line project built around an asynchronous request layer and configurable API definitions. The repository includes terminal utilities, local JSON storage, API-format learning logic, and automated tests.
 
-## Core Components
+**Important:** The codebase includes functionality capable of initiating SMS, call, and email-related requests. Use it only with mock services, systems you own, or endpoints for which you have explicit written authorization. Do not use it to generate unsolicited messages or calls, trigger OTPs for other people, harass recipients, or overload third-party services.
 
-- **Async API Client:** asyncio-based request execution, optional aiohttp support, standard-library fallback, and concurrency controls.
-- **Smart API Controller:** API selection, configuration, cooldown tracking, and failure handling.
-- **CLI:** interactive terminal interface and local configuration utilities.
-- **Utilities:** formatting, local storage, and error handling.
+## Components
+
+- **Async request layer** — asynchronous HTTP handling with an optional `aiohttp` client and a standard-library fallback.
+- **API configuration** — JSON-based definitions and local configuration management.
+- **Smart API controller** — tracks request-format preferences and temporary cooldown state.
+- **Terminal interface** — interactive CLI menus and local settings.
+- **Local utilities** — formatting, validation, logging, and saved test data.
+- **Tests** — unit tests for selected client and utility behavior.
 
 ## Technology
 
-| Technology | Role |
+| Technology | Purpose |
 |---|---|
 | Python 3.11+ | Runtime |
-| AsyncIO | Asynchronous execution |
-| aiohttp | Optional asynchronous HTTP client |
+| asyncio | Asynchronous task coordination |
+| aiohttp | Optional asynchronous HTTP transport |
 | urllib | Standard-library HTTP fallback |
-| JSON | Configuration and local data |
+| JSON | Local configuration and state |
+| unittest | Automated tests |
 
-## Project Structure
+## Repository Structure
 
 ```text
 bomber-v2/
@@ -50,57 +55,52 @@ bomber-v2/
 │   └── test_utils.py
 ├── external_apis.json
 ├── main.py
+├── metadata.json
 ├── package.json
 └── requirements.txt
 ```
 
-## Installation
+## Requirements
+
+- Python 3.11 or newer
+- pip
+- Dependencies listed in `requirements.txt`
+
+## Setup
+
+Clone the repository and install its Python dependencies:
 
 ```bash
 git clone https://github.com/Quincunx33/bomber-v2.git
 cd bomber-v2
-python3 --version
-pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
 ```
 
-## Run
+## Run the Test Suite
 
-Start the interactive command-line interface:
+Run the included unit tests:
 
 ```bash
-python3 main.py
+python3 -m unittest discover -s tests -v
 ```
 
-Or use the npm shortcut:
+The repository also defines npm shortcuts in `package.json`; Python remains the application runtime.
 
-```bash
-npm start
-```
+## Configuration & Data
 
-## Tests
+The project uses JSON files for API definitions and local application state. Treat configuration files as executable operational inputs:
 
-```bash
-python3 -m unittest discover -s tests
-```
-
-Or:
-
-```bash
-npm test
-```
-
-Compile-check the main Python modules:
-
-```bash
-npm run build
-```
+- Review every configured endpoint before any testing.
+- Prefer local mock endpoints and synthetic test data.
+- Keep credentials, tokens, and private values out of committed files.
+- Do not add third-party services or real recipient information without explicit authorization.
 
 ## Responsible Use
 
-Use this project only with systems, APIs, and test data you own or are explicitly authorized to assess. Do not use it to send unsolicited messages, trigger unwanted calls, harass people, or disrupt third-party services.
+This project is intended for controlled development and authorized testing only. Respect service terms, rate limits, privacy, and applicable laws. Never target people or services without consent. If you are evaluating an integration, use a local mock server or a dedicated sandbox environment.
 
 ## Project
 
-- **GitHub:** [Quincunx33/bomber-v2](https://github.com/Quincunx33/bomber-v2)
-- **Creator:** Tasfia
+- **Repository:** [Quincunx33/bomber-v2](https://github.com/Quincunx33/bomber-v2)
 - **Version:** 3.00
+- **Maintainer:** Tasfia
