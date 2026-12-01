@@ -1,40 +1,82 @@
-# Byte-compiled / optimized / DLL files
+# ==========================================
+# Web Version Files (Excluded from GitHub)
+# ==========================================
+# Web application server script
+web-limbo.py
+web_limbo.py
+web-limbo*.py
+web_limbo*.py
+
+# Web UI and public static assets
+public/
+static/
+templates/
+
+# Web SQLite databases and temporary storage
+web_limbo.sqlite3
+web_limbo.sqlite3-shm
+web_limbo.sqlite3-wal
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.sqlite
+*.db
+*.db-shm
+*.db-wal
+
+# Web version tests
+tests/test_web_limbo.py
+
+# ==========================================
+# Logs & Generated Artifacts
+# ==========================================
+bombing_log_*.txt
+*.log
+logs/
+
+# ==========================================
+# Python Bytecode & Cache
+# ==========================================
 __pycache__/
 *.py[cod]
 *$py.class
-
-# Logs
-*.log
-bombing_log_*.txt
-error_session_log.txt
-
-# Environment and packaging
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-
-# Virtual environments
-.env
-.venv
-env/
-venv/
-ENV/
-
-# Temporary / testing files
 .pytest_cache/
+.mypy_cache/
 .coverage
 htmlcov/
-*.zip
-*.tar.gz
+
+# ==========================================
+# Virtual Environments
+# ==========================================
+.venv/
+venv/
+env/
+ENV/
+
+# ==========================================
+# Environment Variables & Secrets
+# ==========================================
+.env
+.env.local
+.env.*.local
+*.env
+*.pem
+*.key
+
+# ==========================================
+# Node / Dependency Artifacts
+# ==========================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ==========================================
+# OS & Editor Artifacts
+# ==========================================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo

@@ -1,4 +1,0 @@
-requests
-aiohttp
-aiohttp-retry
-faker

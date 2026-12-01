@@ -1,0 +1,6 @@
+# Web Limbo & Bomber V2 - Dependency File (req.txt)
+# Core web backend (web-limbo.py), Limbo framework, Bot Guard, and CLI (bomber/)
+# run purely on Python 3.11+ standard library with zero mandatory third-party packages.
+#
+# Optional (recommended on local systems with pip for higher-throughput async HTTP):
+aiohttp>=3.9.0
