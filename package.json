@@ -2,10 +2,10 @@
   "name": "web-limbo",
   "version": "3.00",
   "description": "Production multi-user Python web backend using Limbo, Bot Guard Py, and Bomber V2.",
-  "main": "web-limbo.py",
+  "main": "main.py",
   "scripts": {
-    "start": "python3 web-limbo.py --action serve",
-    "build": "python3 -m py_compile main.py web-limbo.py bomber/smart_api.py bomber/api_client.py",
+    "start": "python3 main.py --cli",
+    "build": "python3 -m py_compile main.py bomber/smart_api.py bomber/api_client.py",
     "test": "PYTHONPATH=. python3 -m unittest discover -s tests"
   }
 }
