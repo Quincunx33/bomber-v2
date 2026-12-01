@@ -1,156 +1,109 @@
-# 🚀 Limbo Bomber V3.00 & Bot Guard
+# LIMBO BOMBER V2
 
-[![Python Version](https://img.shields.io/badge/Python-3.11+-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Concurrency](https://img.shields.io/badge/Concurrency-AsyncIO%20%7C%20Aiohttp-orange.svg)](#features)
-[![Zero-Dependency](https://img.shields.io/badge/Standard%20Library-100%25%20Supported-brightgreen.svg)](#zero-mandatory-dependencies)
+<p align="center">
+  <strong>Async API Client · Smart API Controller · Bot Guard</strong>
+</p>
 
-An advanced, high-concurrency **SMS & Call testing tool** built in Python with **Smart API Learning**, **Dynamic User-Agent Rotation**, **Stealth Mode**, and **Bot Guard Security Shield**.
-
----
-
-## 🌟 Key Features
-
-- **⚡ High-Throughput Async Engine**: Engineered on top of Python `asyncio` for blazing fast concurrent delivery with real-time status tracking.
-- **🛡️ Zero Mandatory Dependencies**: Works out-of-the-box using pure Python 3.11+ standard library (`urllib`, `ssl`, `asyncio`, `json`). Optional `aiohttp` provides accelerated performance.
-- **🧠 Smart API Learning**: Automatically tracks API health, handles carrier-specific phone formatting, and adapts payload structures on the fly.
-- **🔄 Dynamic User-Agent & Payload Randomization**: Rotates realistic browser headers across Windows, Android, iOS, macOS, and Linux to prevent request fingerprinting.
-- **🌐 External API Management**: Easily add, toggle, or test external endpoints dynamically via `external_apis.json` or directly through the interactive CLI.
-- **🛡️ Bot Guard Protection**: Integrated security module with in-memory sliding window rate-limiting, suspicious user-agent detection, and scoring models.
-- **📋 Target History & Stealth Mode**: Store frequently tested numbers locally, toggle stealth mode, and review timestamped logs (`bombing_log_*.txt`).
+<p align="center">
+  A Python command-line project with asynchronous request handling and configurable API management components.
+</p>
 
 ---
 
-## 📂 Project Structure
+## Overview
+
+Limbo Bomber V2 is a Python CLI project. It contains an asynchronous API client, API configuration and health-management utilities, local storage helpers, and a Bot Guard component for request-risk checks.
+
+## Components
+
+- **Async API Client:** asyncio-based request execution, optional aiohttp support, standard-library fallback, and concurrency controls.
+- **Smart API Controller:** API selection, configuration, cooldown tracking, and failure handling.
+- **Bot Guard:** suspicious User-Agent checks, risk scoring, allow/block/challenge verdicts, and in-memory rate limiting.
+- **CLI:** interactive terminal interface and local configuration utilities.
+
+## Technology
+
+| Technology | Role |
+|---|---|
+| Python 3.11+ | Runtime |
+| AsyncIO | Asynchronous execution |
+| aiohttp | Optional asynchronous HTTP client |
+| urllib | Standard-library HTTP fallback |
+| JSON | Configuration and local data |
+
+## Project Structure
 
 ```text
-├── bomber/                     # Core bombing engine & terminal interface
-│   ├── api_client.py           # Async HTTP engine (aiohttp & standard library fallback)
-│   ├── branding.py             # Version, creator, and branding verification
-│   ├── config.py               # Color constants, paths, and URLs
-│   ├── error_handler.py        # Centralized exception handlers
-│   ├── formatter.py            # Phone number parsing and carrier validation
-│   ├── menu.py                 # Interactive terminal UI and settings navigation
-│   ├── smart_api.py            # API self-learning and adaptive controller
-│   ├── storage.py              # Persistent JSON configuration & targets storage
-│   └── utils.py                # Dynamic UA generator, banner, and utility functions
-├── bot_guard/                  # Security shield & rate limiter
-│   ├── __init__.py             # BotGuard engine & InMemoryRateLimiter
-│   └── models.py               # Security verdict constants (ALLOW, BLOCK, CHALLENGE)
-├── limbo/                      # Lightweight embedded web server framework
-├── tests/                      # Automated test suite
-│   ├── test_api_client.py      # Unit tests for HTTP clients & mock endpoints
-│   └── test_utils.py           # Unit tests for formatters and utility functions
-├── external_apis.json          # Configurable external API endpoints list
-├── main.py                     # Primary executable entrypoint
-├── package.json                # Project build scripts & test shortcuts
-├── req.txt                     # Requirements file (aiohttp for high throughput)
-└── README.md                   # Project documentation
+bomber-v2/
+├── bomber/
+│   ├── api_client.py
+│   ├── branding.py
+│   ├── config.py
+│   ├── error_handler.py
+│   ├── formatter.py
+│   ├── menu.py
+│   ├── smart_api.py
+│   ├── storage.py
+│   └── utils.py
+├── bot_guard/
+│   ├── __init__.py
+│   └── models.py
+├── tests/
+│   ├── test_api_client.py
+│   └── test_utils.py
+├── external_apis.json
+├── main.py
+├── package.json
+└── requirements.txt
 ```
 
----
+## Installation
 
-## 🛠️ Installation & Setup
-
-### 1. Clone the Repository
 ```bash
-git clone https://github.com/Quincunx33/limbo-bomber.git
-cd limbo-bomber
-```
-
-### 2. Verify Python Version
-Ensure you have **Python 3.11** or higher:
-```bash
+git clone https://github.com/Quincunx33/bomber-v2.git
+cd bomber-v2
 python3 --version
+pip install -r requirements.txt
 ```
 
-### 3. (Optional) Install High-Throughput Dependencies
-The tool runs 100% with no pip packages required. However, for maximum speed and throughput with `aiohttp`:
-```bash
-pip install -r req.txt
-```
+## Run
 
----
-
-## 🚀 Usage
-
-Launch the interactive CLI menu:
+Start the interactive command-line interface:
 
 ```bash
 python3 main.py
 ```
 
-Or run via the module directly:
+Or use the npm shortcut:
 
 ```bash
-python3 -m bomber.menu
+npm start
 ```
 
-### Interactive Menu Options
-
-1. **SMS Bombing**: Run multi-task asynchronous SMS delivery against a target number with custom limits.
-2. **Call Bombing**: Trigger voice verification calls.
-3. **Combined Bombing**: Deliver both SMS and Call payloads concurrently.
-4. **Saved Numbers**: Select from previously saved target numbers without retyping.
-5. **Settings & Custom APIs**:
-   - Toggle **Stealth Mode** (request header spoofing & delays).
-   - Toggle **External API Only Mode** (isolate custom endpoints).
-   - Add, delete, and test custom API endpoints.
-
----
-
-## 🔌 Adding Custom APIs (`external_apis.json`)
-
-You can add custom endpoints directly in `external_apis.json`:
-
-```json
-[
-  {
-    "name": "Custom Provider",
-    "url": "https://api.example.com/v1/send-otp",
-    "method": "POST",
-    "mode": "sms",
-    "enabled": true,
-    "headers": {
-      "Content-Type": "application/json",
-      "User-Agent": "Mozilla/5.0"
-    },
-    "payload": {
-      "mobile": "{phone}",
-      "type": "login"
-    }
-  }
-]
-```
-> **Placeholder**: Use `{phone}` inside the URL or payload, and it will be replaced dynamically with the sanitized target number.
-
----
-
-## 🧪 Running Automated Tests
-
-Run the full test suite using Python's built-in `unittest`:
+## Tests
 
 ```bash
 python3 -m unittest discover -s tests
 ```
 
-Or using npm:
+Or:
+
 ```bash
 npm test
 ```
 
----
+Compile-check the main Python modules:
 
-## ⚠️ Disclaimer
+```bash
+npm run build
+```
 
-This software is developed strictly for **educational, security testing, and authorized penetration testing purposes only**. 
-The authors and contributors do not condone unauthorized testing, harassment, or malicious activity. Always obtain explicit permission before testing any systems or phone numbers.
+## Responsible Use
 
----
+Use this project only with systems, APIs, and test data you own or are explicitly authorized to assess. Do not use it to send unsolicited messages, trigger unwanted calls, harass people, or disrupt third-party services.
 
-## 👤 Author & Credits
+## Project
 
-- **Creator**: Tasfia
-- **Facebook**: [facebook.com/taissuuu](https://www.facebook.com/taissuuu)
-- **GitHub**: [github.com/Quincunx33](https://github.com/Quincunx33)
-- **Version**: `3.00`
+- **GitHub:** [Quincunx33/bomber-v2](https://github.com/Quincunx33/bomber-v2)
+- **Creator:** Tasfia
+- **Version:** 3.00
