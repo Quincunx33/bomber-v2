@@ -1,5 +1,5 @@
 {
-  "name": "Web Limbo Bomber & Bot Guard Security",
-  "description": "Web version of Limbo SMS/Call Bomber with Express.js server, Python backend, vanilla HTML UI, and Bot Guard security.",
+  "name": "Limbo Bomber V2 & Bot Guard",
+  "description": "Python command-line project featuring an asynchronous API client, configurable API management, and Bot Guard request-protection components.",
   "capabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
