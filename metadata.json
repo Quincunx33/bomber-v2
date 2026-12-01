@@ -1,5 +1,5 @@
 {
-  "name": "Limbo Bomber V2 & Bot Guard",
-  "description": "Python command-line project featuring an asynchronous API client, configurable API management, and Bot Guard request-protection components.",
-  "capabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "name": "Limbo Bomber V2",
+  "description": "Python command-line project featuring an asynchronous API client, configurable API management, and local utilities.",
+  "capabilities": []
 }
