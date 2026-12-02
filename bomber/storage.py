@@ -63,7 +63,7 @@ def save_data(data):
         ) as file:
             temp_path = file.name
             json.dump(clean_data, file, indent=4, ensure_ascii=False)
-            file.write("\\n")
+            file.write("\n")
             file.flush()
             os.fsync(file.fileno())
         os.replace(temp_path, destination)
