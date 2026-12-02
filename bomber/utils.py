@@ -14,19 +14,30 @@ def banner():
     verify_branding()
     placeholders = [R, G, C, Y, P, B]
     sc = random.choice(placeholders)
-    logo = rf'''{sc}
+    logo = rf'''{sc}                                                   
                      _.:._
                    ."\\ | /".
-                     "=.\\:/.="
-                       /^\\
+                    "=.\\:/.="
+{R}.,__              "=.\\:/.="              {R}__,.
+ {R}"=.`"=._{G}            /^\\            {R}_.="`.="
+   ".'.'."{B}=.=.=.=.-,/   \\, -{B}.=.=.=.="{sc}'.'."
+     `~.`.`.`.`.`.`.`     .'.'.'.'.'.'{sc}.~`
+         `~.`` {P}` `{sc}.`.`\\   /.'{P}.' ' ''{sc}.~`
+             `=.-~~-._ ) ( _.-~~-.=`
+                     `\\ /`
+                      ( )
+                       Y
+
+{R}SMS/Call{W} {G}Bombing{W}, and {G}Smart Learning{W}, and {G}Dynamic Payload{W} with {G}Stealth Mode{W}.
 '''
     print(logo)
+    
     print(f'{G}[+] {C}Version     : {W}{VERSION}')
     print(f'{G}[+] {C}Created By  : {W}{CREATOR}')
     print(f'{G}[+] {C}Facebook    : {W}{FACEBOOK}')
     print(f'{G}[+] {C}Github      : {W}{github}')
     print(f'____________________________________________________________________________\\n')
-
+    print(f'{B}[~] {R}Note :{G} Smart Learning system enabled. API formats will be learned automatically.{W}\\n')
 
 def generate_dynamic_ua():
     platforms = ['Windows', 'Android', 'iOS', 'macOS', 'Linux']
